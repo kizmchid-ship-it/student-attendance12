@@ -195,20 +195,19 @@ video{border:1px solid #344a68}
 }
 
 
-/* Interactive attendance dashboard + presentation mode */
-.visual-grid{display:grid;grid-template-columns:minmax(190px,.8fr) minmax(0,1.4fr);gap:16px;align-items:center}
-.donut-wrap{display:flex;align-items:center;justify-content:center;min-height:220px}
-.donut{width:184px;height:184px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#35c99a 0deg,#35c99a 0deg,#fb7185 0deg 360deg);position:relative;box-shadow:0 0 34px #35c99a20;transition:background .5s ease}
-.donut:before{content:"";position:absolute;inset:17px;border-radius:50%;background:#111d31;border:1px solid #2a3d5b}
-.donut-center{position:relative;text-align:center;z-index:1}.donut-center strong{display:block;font-size:32px;color:#f5f9ff}.donut-center span{font-size:12px;color:#91a2bd}
-.viz-legend{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin-top:10px;font-size:12px;color:#b9c8dc}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-left:5px}.dot.present{background:#35c99a}.dot.absent{background:#fb7185}
-.meter-list{display:grid;gap:15px}.meter-head{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:#c8d6e9;margin-bottom:7px}.meter-track{height:12px;background:#0a1526;border:1px solid #2a3d5b;border-radius:99px;overflow:hidden}.meter-fill{height:100%;width:0;border-radius:99px;transition:width 1.1s cubic-bezier(.2,.8,.2,1)}.meter-fill.green{background:linear-gradient(90deg,#1caa83,#4ee0b4)}.meter-fill.red{background:linear-gradient(90deg,#d94d70,#fb8798)}.meter-fill.blue{background:linear-gradient(90deg,#3478f6,#35b9dc)}
-.presentation{position:relative;overflow:hidden;min-height:250px;padding:24px;border:1px solid #345174;border-radius:18px;background:radial-gradient(circle at 85% 10%,#22538a66,transparent 35%),linear-gradient(130deg,#132944,#101a2d)}
-.presentation:after{content:"";position:absolute;width:210px;height:210px;border:1px solid #77baff22;border-radius:50%;left:-65px;bottom:-130px;box-shadow:0 0 0 25px #77baff08,0 0 0 50px #77baff05;pointer-events:none}
-.slide-kicker{color:#64d6e8;font-size:12px;font-weight:800;letter-spacing:.5px}.slide-title{font-size:clamp(22px,4vw,34px);font-weight:850;color:#fff;margin:12px 0}.slide-value{font-size:clamp(34px,7vw,56px);font-weight:900;color:#73bdff;line-height:1.2;margin:12px 0}.slide-desc{font-size:14px;line-height:1.8;color:#b7c9df;max-width:700px}.slide-progress{height:5px;background:#263d5b;border-radius:99px;overflow:hidden;margin-top:20px}.slide-progress>span{display:block;height:100%;width:0;background:linear-gradient(90deg,#35c99a,#4f8cff);transition:width .35s}.slide-controls{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:14px}.slide-dots{display:flex;gap:6px}.slide-dots i{width:7px;height:7px;border-radius:50%;background:#526984}.slide-dots i.on{background:#53cce0;box-shadow:0 0 10px #53cce0}
-.slide-enter{animation:slideEnter .45s ease both}@keyframes slideEnter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
-@media(max-width:650px){.visual-grid{grid-template-columns:1fr}.donut-wrap{min-height:190px}.donut{width:160px;height:160px}.presentation{padding:18px;min-height:270px}}
-@media(prefers-reduced-motion:reduce){.meter-fill,.donut,.slide-progress>span{transition:none}.slide-enter{animation:none}}
+/* Colorful independent animated analytics */
+.analytics-charts{display:grid;grid-template-columns:1fr;gap:14px}
+.analytics-chart-card{padding:16px;border:1px solid #304866;border-radius:17px;background:linear-gradient(145deg,#142640,#101c30);overflow:hidden}
+.analytics-chart-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;flex-wrap:wrap}
+.analytics-chart-head h4{margin:0;color:#f2f7ff;font-size:15px}
+.chart-tag{font-size:11px;color:#a9c9ed;background:#1d3858;border:1px solid #365779;padding:5px 9px;border-radius:30px}
+canvas.chart{width:100%;height:auto;display:block}
+.presentation{position:relative;overflow:hidden;min-height:260px;padding:25px;border:1px solid #365b82;border-radius:20px;background:radial-gradient(circle at 85% 10%,#22538a88,transparent 38%),radial-gradient(circle at 8% 90%,#7c3aed33,transparent 34%),linear-gradient(130deg,#152d4b,#101a2d);box-shadow:inset 0 1px #ffffff0c}
+.presentation:after{content:"";position:absolute;width:220px;height:220px;border:1px solid #77baff30;border-radius:50%;left:-75px;bottom:-140px;box-shadow:0 0 0 28px #77baff0b,0 0 0 56px #77baff08;pointer-events:none}
+.slide-kicker{color:#68e1d1;font-size:12px;font-weight:800}.slide-title{font-size:clamp(22px,4vw,34px);font-weight:850;color:#fff;margin:12px 0}.slide-value{font-size:clamp(36px,7vw,58px);font-weight:900;background:linear-gradient(90deg,#5eead4,#60a5fa,#c084fc);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1.2;margin:12px 0}.slide-desc{font-size:14px;line-height:1.9;color:#c1d2e8;max-width:700px}.slide-progress{height:6px;background:#263d5b;border-radius:99px;overflow:hidden;margin-top:22px}.slide-progress>span{display:block;height:100%;width:0;background:linear-gradient(90deg,#34d399,#38bdf8,#a78bfa,#f472b6);transition:width .6s linear}.slide-controls{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:12px}.slide-dots{display:flex;gap:7px}.slide-dots i{width:8px;height:8px;border-radius:50%;background:#526984;transition:all .3s}.slide-dots i.on{width:22px;border-radius:8px;background:linear-gradient(90deg,#2dd4bf,#60a5fa);box-shadow:0 0 12px #53cce080}
+.slide-enter{animation:slideEnter .65s cubic-bezier(.2,.8,.2,1) both}@keyframes slideEnter{from{opacity:0;transform:translateY(18px) scale(.985);filter:blur(3px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+@media(max-width:650px){.presentation{padding:19px;min-height:260px}.analytics-chart-card{padding:12px}}
+@media(prefers-reduced-motion:reduce){.slide-enter{animation:none}.slide-progress>span{transition:none}}
 
 </style></head><body>
 
@@ -297,41 +296,29 @@ video{border:1px solid #344a68}
   </div>
 
   <div class="card">
-    <h3>✨ لوحة الحضور التفاعلية</h3>
-    <div class="visual-grid">
-      <div>
-        <div class="donut-wrap"><div id="attendanceDonut" class="donut"><div class="donut-center"><strong id="donutPct">0%</strong><span>نسبة الحضور</span></div></div></div>
-        <div class="viz-legend"><span><i class="dot present"></i>حضور</span><span><i class="dot absent"></i>غياب</span></div>
-      </div>
-      <div class="meter-list">
-        <div><div class="meter-head"><span>الحضور العام</span><b id="meterPresentText">0%</b></div><div class="meter-track"><div id="meterPresent" class="meter-fill green"></div></div></div>
-        <div><div class="meter-head"><span>الغياب العام</span><b id="meterAbsentText">0%</b></div><div class="meter-track"><div id="meterAbsent" class="meter-fill red"></div></div></div>
-        <div><div class="meter-head"><span>متوسط الحضور اليومي</span><b id="meterMeanText">0%</b></div><div class="meter-track"><div id="meterMean" class="meter-fill blue"></div></div></div>
-        <div class="muted" id="visualSummary">تتحدث هذه المؤشرات تلقائياً من سجل الحضور.</div>
-      </div>
+    <h3>✨ الرسوم الإحصائية المتحركة</h3>
+    <div class="muted" style="margin-bottom:12px">كل رسم يتحرك بصورة مستقلة ويتكرر تلقائياً، بألوان مختلفة لتسهيل قراءة النتائج.</div>
+    <div class="analytics-charts">
+      <div class="analytics-chart-card"><div class="analytics-chart-head"><h4>📊 الحضور والغياب حسب اليوم</h4><span class="chart-tag">أعمدة متحركة</span></div><canvas id="dailyChart" class="chart" width="880" height="270"></canvas></div>
+      <div class="analytics-chart-card"><div class="analytics-chart-head"><h4>📈 تطور نسبة الحضور</h4><span class="chart-tag">منحنى متحرك</span></div><canvas id="trendChart" class="chart" width="880" height="250"></canvas></div>
+      <div class="analytics-chart-card"><div class="analytics-chart-head"><h4>🏅 الطلبة الأكثر غياباً</h4><span class="chart-tag">مقارنة ملونة</span></div><canvas id="absenceChart" class="chart" width="880" height="280"></canvas></div>
     </div>
+    <div class="muted small" id="visualSummary" style="margin-top:10px">تتحدث الرسوم تلقائياً من سجل الحضور.</div>
   </div>
 
   <div class="card">
     <div class="actions" style="justify-content:space-between;margin-bottom:12px">
       <div><h3 style="margin:0">🎬 عرض إحصائيات الطلبة</h3><div class="muted small">عرض مرئي متحرك يتحدث حسب بياناتك المسجلة</div></div>
-      <button id="startPresentation" class="primary">▶ تشغيل العرض</button>
+      <span class="chart-tag">▶ تشغيل تلقائي</span>
     </div>
     <div class="presentation">
-      <div id="slideContent" class="slide-enter"><div class="slide-kicker">عرض إحصائي تفاعلي</div><div class="slide-title">إحصائيات الحضور والغياب</div><div class="slide-desc">اضغط تشغيل حتى تستعرض ملخص بيانات الطلبة بشكل متتابع.</div></div>
+      <div id="slideContent" class="slide-enter"><div class="slide-kicker">عرض إحصائي تفاعلي</div><div class="slide-title">إحصائيات الحضور والغياب</div><div class="slide-desc">العرض يبدأ تلقائياً ويتنقل بين المؤشرات دون الحاجة إلى الضغط.</div></div>
       <div class="slide-progress"><span id="slideProgress"></span></div>
     </div>
     <div class="slide-controls">
-      <div class="actions"><button id="prevSlide" class="secondary">السابق</button><button id="nextSlide" class="secondary">التالي</button><button id="stopPresentation" class="secondary">إيقاف</button></div>
+      <span class="muted small">يتكرر العرض تلقائياً</span>
       <div class="slide-dots" id="slideDots" aria-label="مراحل العرض"></div>
       <span class="muted small" id="slideCounter">1 / 5</span>
-    </div>
-  </div>
-
-  <div class="card">
-    <h3>📈 رسم بياني يومي للحضور والغياب</h3>
-    <div class="chart-box">
-      <canvas id="dailyChart" class="chart" width="880" height="260"></canvas>
     </div>
   </div>
 
@@ -581,80 +568,60 @@ function computeAnalytics() {
   };
 }
 
+const chartAnimations = new Map();
+function animateCanvas(id, draw) {
+  const canvas = $(id); if (!canvas) return;
+  const previous = chartAnimations.get(id); if (previous) clearInterval(previous);
+  let progress = 0, direction = 1;
+  const paint = () => draw(canvas, progress);
+  const tick = () => {
+    progress += direction * 0.035;
+    if (progress >= 1) { progress = 1; direction = -1; }
+    if (progress <= 0) { progress = 0; direction = 1; }
+    paint();
+  };
+  paint();
+  const timer = setInterval(tick, 45);
+  chartAnimations.set(id, timer);
+}
+function chartBase(ctx, w, h, maxVal) {
+  const pad={top:24,right:24,bottom:42,left:42}, pw=w-pad.left-pad.right, ph=h-pad.top-pad.bottom;
+  ctx.clearRect(0,0,w,h); ctx.font='12px system-ui'; ctx.textAlign='right';
+  for(let i=0;i<=4;i++){const y=pad.top+ph-(ph*i/4);ctx.strokeStyle='rgba(148,163,184,.18)';ctx.beginPath();ctx.moveTo(pad.left,y);ctx.lineTo(w-pad.right,y);ctx.stroke();ctx.fillStyle='#9fb2cc';ctx.fillText(String(Math.round(maxVal*i/4)),pad.left-8,y+4);}
+  return {pad,pw,ph};
+}
 function drawDailyChart(dayStats) {
-  const canvas = $('dailyChart');
-  if (!canvas) return;
-  const ctx = canvas.getContext('2d');
-  const w = canvas.width, h = canvas.height;
-  ctx.clearRect(0, 0, w, h);
-
-  if (!dayStats.length) {
-    ctx.fillStyle = '#6b7280';
-    ctx.font = '15px system-ui, sans-serif';
-    ctx.textAlign = 'center';
-    ctx.fillText('لا توجد بيانات يومية كافية لرسم المخطط البياني.', w / 2, h / 2);
-    return;
-  }
-
-  const slice = dayStats.slice(-12);
-  const pad = { top: 28, right: 20, bottom: 44, left: 36 };
-  const plotW = w - pad.left - pad.right;
-  const plotH = h - pad.top - pad.bottom;
-  const maxVal = Math.max(1, ...slice.map(d => Math.max(d.presentCount, d.absentCount)));
-  const groupW = plotW / slice.length;
-  const barW = Math.min(26, Math.max(10, groupW * 0.34));
-
-  // خطوط الشبكة الأفقية
-  ctx.strokeStyle = '#e5e7eb';
-  ctx.lineWidth = 1;
-  ctx.font = '11px system-ui, sans-serif';
-  ctx.fillStyle = '#6b7280';
-  ctx.textAlign = 'right';
-  for (let i = 0; i <= 4; i++) {
-    const val = Math.round((maxVal * i) / 4);
-    const y = pad.top + plotH - (plotH * i) / 4;
-    ctx.beginPath();
-    ctx.moveTo(pad.left, y);
-    ctx.lineTo(w - pad.right, y);
-    ctx.stroke();
-    ctx.fillText(String(val), pad.left - 6, y + 4);
-  }
-
-  // وسيلة الإيضاح
-  ctx.textAlign = 'left';
-  ctx.fillStyle = '#047857';
-  ctx.fillRect(pad.left, 8, 12, 12);
-  ctx.fillStyle = '#111827';
-  ctx.fillText('حضور', pad.left + 17, 18);
-
-  ctx.fillStyle = '#dc2626';
-  ctx.fillRect(pad.left + 68, 8, 12, 12);
-  ctx.fillStyle = '#111827';
-  ctx.fillText('غياب', pad.left + 85, 18);
-
-  // الأعمدة
-  slice.forEach((d, idx) => {
-    const cx = pad.left + idx * groupW + groupW / 2;
-    const pH = (d.presentCount / maxVal) * plotH;
-    const aH = (d.absentCount / maxVal) * plotH;
-
-    ctx.fillStyle = '#10b981';
-    ctx.fillRect(cx - barW - 2, pad.top + plotH - pH, barW, pH);
-
-    ctx.fillStyle = '#ef4444';
-    ctx.fillRect(cx + 2, pad.top + plotH - aH, barW, aH);
-
-    ctx.fillStyle = '#374151';
-    ctx.font = '11px system-ui, sans-serif';
-    ctx.textAlign = 'center';
-    ctx.fillText(d.date.slice(5), cx, h - 16);
+  const data=dayStats.slice(-10);
+  animateCanvas('dailyChart',(canvas,t)=>{
+    const ctx=canvas.getContext('2d'),w=canvas.width,h=canvas.height,max=Math.max(1,...data.map(d=>Math.max(d.presentCount,d.absentCount))),{pad,pw,ph}=chartBase(ctx,w,h,max);
+    if(!data.length){ctx.fillStyle='#b8c7dc';ctx.textAlign='center';ctx.fillText('لا توجد بيانات كافية بعد',w/2,h/2);return;}
+    const gw=pw/data.length,bw=Math.min(22,gw*.27);
+    data.forEach((d,i)=>{const x=pad.left+i*gw+gw/2;const vals=[{v:d.presentCount,c:['#34d399','#2dd4bf']},{v:d.absentCount,c:['#fb7185','#f97316']}];vals.forEach((o,j)=>{const bh=ph*(o.v/max)*t;const grad=ctx.createLinearGradient(0,pad.top+ph-bh,0,pad.top+ph);grad.addColorStop(0,o.c[0]);grad.addColorStop(1,o.c[1]);ctx.fillStyle=grad;ctx.beginPath();ctx.roundRect(x+(j?3:-bw-3),pad.top+ph-bh,bw,bh,6);ctx.fill();});ctx.fillStyle='#c4d3e7';ctx.textAlign='center';ctx.font='11px system-ui';ctx.fillText(d.date.slice(5),x,h-14);});
+    ctx.textAlign='left';ctx.fillStyle='#34d399';ctx.fillRect(pad.left,6,11,11);ctx.fillStyle='#c4d3e7';ctx.fillText('حضور',pad.left+16,16);ctx.fillStyle='#fb7185';ctx.fillRect(pad.left+75,6,11,11);ctx.fillStyle='#c4d3e7';ctx.fillText('غياب',pad.left+91,16);
   });
 }
-
-let presentationIndex = 0;
-let presentationTimer = null;
-const presentationDuration = 5000;
-let presentationStartedAt = 0;
+function drawTrendChart(dayStats) {
+  const data=dayStats.slice(-12);
+  animateCanvas('trendChart',(canvas,t)=>{
+    const ctx=canvas.getContext('2d'),w=canvas.width,h=canvas.height,{pad,pw,ph}=chartBase(ctx,w,h,100);
+    if(!data.length){ctx.fillStyle='#b8c7dc';ctx.textAlign='center';ctx.fillText('لا توجد بيانات كافية بعد',w/2,h/2);return;}
+    const pts=data.map((d,i)=>({x:pad.left+(data.length===1?pw/2:i*pw/(data.length-1)),y:pad.top+ph-ph*d.rate/100}));
+    const visible=Math.max(1,Math.ceil(pts.length*t));
+    const grad=ctx.createLinearGradient(0,pad.top,0,pad.top+ph);grad.addColorStop(0,'rgba(96,165,250,.30)');grad.addColorStop(1,'rgba(45,212,191,.02)');
+    if(visible>1){ctx.beginPath();ctx.moveTo(pts[0].x,pad.top+ph);pts.slice(0,visible).forEach(p=>ctx.lineTo(p.x,p.y));ctx.lineTo(pts[visible-1].x,pad.top+ph);ctx.closePath();ctx.fillStyle=grad;ctx.fill();}
+    ctx.beginPath();pts.slice(0,visible).forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.strokeStyle='#60a5fa';ctx.lineWidth=4;ctx.lineCap='round';ctx.lineJoin='round';ctx.stroke();
+    pts.slice(0,visible).forEach((p,i)=>{ctx.beginPath();ctx.arc(p.x,p.y,5,0,Math.PI*2);ctx.fillStyle=i%2?'#a78bfa':'#2dd4bf';ctx.fill();ctx.strokeStyle='#e0f2fe';ctx.lineWidth=2;ctx.stroke();ctx.fillStyle='#c4d3e7';ctx.font='11px system-ui';ctx.textAlign='center';ctx.fillText(data[i].date.slice(5),p.x,h-13);});
+  });
+}
+function drawAbsenceChart(students) {
+  const data=students.slice(0,7).filter(s=>s.absentCount>0);
+  animateCanvas('absenceChart',(canvas,t)=>{
+    const ctx=canvas.getContext('2d'),w=canvas.width,h=canvas.height;ctx.clearRect(0,0,w,h);
+    if(!data.length){ctx.fillStyle='#b8c7dc';ctx.textAlign='center';ctx.font='15px system-ui';ctx.fillText('لا توجد حالات غياب مسجلة',w/2,h/2);return;}
+    const left=190,top=18,rowH=Math.min(34,(h-30)/data.length),max=Math.max(1,...data.map(s=>s.absentCount)),colors=['#a78bfa','#60a5fa','#2dd4bf','#fbbf24','#fb7185','#38bdf8','#c084fc'];
+    data.forEach((s,i)=>{const y=top+i*rowH,barMax=w-left-75,bw=barMax*s.absentCount/max*t;ctx.font='12px system-ui';ctx.textAlign='right';ctx.fillStyle='#d5e3f5';ctx.fillText(s.name.length>22?s.name.slice(0,21)+'…':s.name,left-12,y+rowH*.68);const g=ctx.createLinearGradient(left,0,left+bw,0);g.addColorStop(0,colors[i%colors.length]);g.addColorStop(1,'#34d399');ctx.fillStyle='rgba(148,163,184,.12)';ctx.beginPath();ctx.roundRect(left,y+5,barMax,18,9);ctx.fill();ctx.fillStyle=g;ctx.beginPath();ctx.roundRect(left,y+5,Math.max(2,bw),18,9);ctx.fill();ctx.textAlign='left';ctx.fillStyle='#e8f1ff';ctx.fillText(String(s.absentCount),left+barMax+12,y+rowH*.68);});
+  });
+}
 
 function getPresentationSlides(a) {
   const totalSlots = a.sessionsCount * a.totalStudents;
@@ -681,35 +648,24 @@ function renderPresentationSlide() {
 function stopPresentation() {
   if (presentationTimer) clearInterval(presentationTimer);
   presentationTimer = null;
-  $('startPresentation').textContent = '▶ تشغيل العرض';
 }
 
 function startPresentation() {
   stopPresentation();
   presentationIndex = 0;
   renderPresentationSlide();
-  $('startPresentation').textContent = '↻ إعادة تشغيل العرض';
   presentationTimer = setInterval(() => {
     const slides = getPresentationSlides(computeAnalytics());
-    if (presentationIndex >= slides.length - 1) { stopPresentation(); return; }
-    presentationIndex++;
+    presentationIndex = (presentationIndex + 1) % slides.length;
     renderPresentationSlide();
   }, presentationDuration);
 }
 
 function updateVisualDashboard(a) {
-  const p = Math.max(0, Math.min(100, a.overallPresentPct));
-  const ab = Math.max(0, Math.min(100, a.overallAbsentPct));
-  const mean = Math.max(0, Math.min(100, a.meanRate));
-  $('attendanceDonut').style.background = `conic-gradient(#35c99a 0 ${p}%,#fb7185 ${p}% 100%)`;
-  $('donutPct').textContent = `${p.toFixed(1)}%`;
-  $('meterPresent').style.width = `${p}%`;
-  $('meterAbsent').style.width = `${ab}%`;
-  $('meterMean').style.width = `${mean}%`;
-  $('meterPresentText').textContent = `${p.toFixed(1)}%`;
-  $('meterAbsentText').textContent = `${ab.toFixed(1)}%`;
-  $('meterMeanText').textContent = `${mean.toFixed(1)}%`;
-  $('visualSummary').textContent = a.sessionsCount ? `الإحصائيات مبنية على ${a.sessionsCount} جلسة و${a.totalStudents} طالب، وتتغير عند تسجيل حضور جديد.` : 'لا توجد جلسات مسجلة بعد؛ ابدأ بتسجيل الحضور حتى تظهر الرسوم والنسب.';
+  $('visualSummary').textContent = a.sessionsCount ? `الرسوم مبنية على ${a.sessionsCount} جلسة و${a.totalStudents} طالب. تتحدث تلقائياً عند تسجيل حضور جديد.` : 'لا توجد جلسات مسجلة بعد؛ أضف الطلبة وسجّل الحضور حتى تظهر الرسوم الفعلية.';
+  drawDailyChart(a.dayStats);
+  drawTrendChart(a.dayStats);
+  drawAbsenceChart(a.topAbsentStudents);
 }
 
 function renderAnalytics() {
@@ -756,9 +712,6 @@ function renderAnalytics() {
   } else {
     $('absenceAlerts').innerHTML = '';
   }
-
-  // الرسم البياني اليومي
-  drawDailyChart(a.dayStats);
 
   // الخريطة الحرارية
   if (!a.dayStats.length) {
@@ -1026,10 +979,7 @@ $('date').onchange = render;
 $('repCourse').onchange = renderAnalytics;
 $('repPeriodDays').onchange = renderAnalytics;
 $('absenceThreshold').oninput = renderAnalytics;
-$('startPresentation').onclick = startPresentation;
-$('stopPresentation').onclick = stopPresentation;
-$('prevSlide').onclick = () => { stopPresentation(); presentationIndex = Math.max(0, presentationIndex - 1); renderPresentationSlide(); };
-$('nextSlide').onclick = () => { stopPresentation(); const count = getPresentationSlides(computeAnalytics()).length; presentationIndex = (presentationIndex + 1) % count; renderPresentationSlide(); };
+if (!presentationTimer) startPresentation();
 
 $('copyWeeklyBtn').onclick = async () => {
   const txt = $('weeklyReportText').textContent || '';
