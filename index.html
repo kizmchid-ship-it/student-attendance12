@@ -297,7 +297,7 @@ canvas.chart{width:100%;height:auto;display:block}
 
   <div class="card">
     <h3>✨ الرسوم الإحصائية المتحركة</h3>
-    <div class="muted" style="margin-bottom:12px">كل رسم يتحرك بصورة مستقلة ويتكرر تلقائياً، بألوان مختلفة لتسهيل قراءة النتائج.</div>
+    <div class="muted" style="margin-bottom:12px">كل رسم يتحرك بصورة مستقلة: الأعمدة ترتفع بالتتابع، والمنحنى يُرسم تدريجياً، وأشرطة الغياب تتمدد واحداً بعد الآخر.</div>
     <div class="analytics-charts">
       <div class="analytics-chart-card"><div class="analytics-chart-head"><h4>📊 الحضور والغياب حسب اليوم</h4><span class="chart-tag">أعمدة متحركة</span></div><canvas id="dailyChart" class="chart" width="880" height="270"></canvas></div>
       <div class="analytics-chart-card"><div class="analytics-chart-head"><h4>📈 تطور نسبة الحضور</h4><span class="chart-tag">منحنى متحرك</span></div><canvas id="trendChart" class="chart" width="880" height="250"></canvas></div>
@@ -572,16 +572,15 @@ const chartAnimations = new Map();
 function animateCanvas(id, draw) {
   const canvas = $(id); if (!canvas) return;
   const previous = chartAnimations.get(id); if (previous) clearInterval(previous);
-  let progress = 0, direction = 1;
+  let progress = 0;
   const paint = () => draw(canvas, progress);
   const tick = () => {
-    progress += direction * 0.035;
-    if (progress >= 1) { progress = 1; direction = -1; }
-    if (progress <= 0) { progress = 0; direction = 1; }
+    progress += 0.018;
+    if (progress >= 1) progress = 0;
     paint();
   };
   paint();
-  const timer = setInterval(tick, 45);
+  const timer = setInterval(tick, 30);
   chartAnimations.set(id, timer);
 }
 function chartBase(ctx, w, h, maxVal) {
@@ -596,7 +595,7 @@ function drawDailyChart(dayStats) {
     const ctx=canvas.getContext('2d'),w=canvas.width,h=canvas.height,max=Math.max(1,...data.map(d=>Math.max(d.presentCount,d.absentCount))),{pad,pw,ph}=chartBase(ctx,w,h,max);
     if(!data.length){ctx.fillStyle='#b8c7dc';ctx.textAlign='center';ctx.fillText('لا توجد بيانات كافية بعد',w/2,h/2);return;}
     const gw=pw/data.length,bw=Math.min(22,gw*.27);
-    data.forEach((d,i)=>{const x=pad.left+i*gw+gw/2;const vals=[{v:d.presentCount,c:['#34d399','#2dd4bf']},{v:d.absentCount,c:['#fb7185','#f97316']}];vals.forEach((o,j)=>{const bh=ph*(o.v/max)*t;const grad=ctx.createLinearGradient(0,pad.top+ph-bh,0,pad.top+ph);grad.addColorStop(0,o.c[0]);grad.addColorStop(1,o.c[1]);ctx.fillStyle=grad;ctx.beginPath();ctx.roundRect(x+(j?3:-bw-3),pad.top+ph-bh,bw,bh,6);ctx.fill();});ctx.fillStyle='#c4d3e7';ctx.textAlign='center';ctx.font='11px system-ui';ctx.fillText(d.date.slice(5),x,h-14);});
+    data.forEach((d,i)=>{const x=pad.left+i*gw+gw/2;const vals=[{v:d.presentCount,c:['#34d399','#2dd4bf']},{v:d.absentCount,c:['#fb7185','#f97316']}];vals.forEach((o,j)=>{const reveal=Math.max(0,Math.min(1,(t*1.55-i*.105-j*.045)));const bh=ph*(o.v/max)*reveal;const grad=ctx.createLinearGradient(0,pad.top+ph-bh,0,pad.top+ph);grad.addColorStop(0,o.c[0]);grad.addColorStop(1,o.c[1]);ctx.shadowColor=o.c[0];ctx.shadowBlur= reveal>0&&reveal<1 ? 16 : 5;ctx.fillStyle=grad;ctx.beginPath();ctx.roundRect(x+(j?3:-bw-3),pad.top+ph-bh,bw,Math.max(0,bh),6);ctx.fill();ctx.shadowBlur=0;});ctx.fillStyle='#c4d3e7';ctx.textAlign='center';ctx.font='11px system-ui';ctx.fillText(d.date.slice(5),x,h-14);});
     ctx.textAlign='left';ctx.fillStyle='#34d399';ctx.fillRect(pad.left,6,11,11);ctx.fillStyle='#c4d3e7';ctx.fillText('حضور',pad.left+16,16);ctx.fillStyle='#fb7185';ctx.fillRect(pad.left+75,6,11,11);ctx.fillStyle='#c4d3e7';ctx.fillText('غياب',pad.left+91,16);
   });
 }
@@ -606,11 +605,13 @@ function drawTrendChart(dayStats) {
     const ctx=canvas.getContext('2d'),w=canvas.width,h=canvas.height,{pad,pw,ph}=chartBase(ctx,w,h,100);
     if(!data.length){ctx.fillStyle='#b8c7dc';ctx.textAlign='center';ctx.fillText('لا توجد بيانات كافية بعد',w/2,h/2);return;}
     const pts=data.map((d,i)=>({x:pad.left+(data.length===1?pw/2:i*pw/(data.length-1)),y:pad.top+ph-ph*d.rate/100}));
-    const visible=Math.max(1,Math.ceil(pts.length*t));
+    const progress=Math.min(1,t*1.45);
+    const visible=Math.max(1,Math.min(pts.length,Math.ceil(pts.length*progress)));
     const grad=ctx.createLinearGradient(0,pad.top,0,pad.top+ph);grad.addColorStop(0,'rgba(96,165,250,.30)');grad.addColorStop(1,'rgba(45,212,191,.02)');
     if(visible>1){ctx.beginPath();ctx.moveTo(pts[0].x,pad.top+ph);pts.slice(0,visible).forEach(p=>ctx.lineTo(p.x,p.y));ctx.lineTo(pts[visible-1].x,pad.top+ph);ctx.closePath();ctx.fillStyle=grad;ctx.fill();}
-    ctx.beginPath();pts.slice(0,visible).forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.strokeStyle='#60a5fa';ctx.lineWidth=4;ctx.lineCap='round';ctx.lineJoin='round';ctx.stroke();
-    pts.slice(0,visible).forEach((p,i)=>{ctx.beginPath();ctx.arc(p.x,p.y,5,0,Math.PI*2);ctx.fillStyle=i%2?'#a78bfa':'#2dd4bf';ctx.fill();ctx.strokeStyle='#e0f2fe';ctx.lineWidth=2;ctx.stroke();ctx.fillStyle='#c4d3e7';ctx.font='11px system-ui';ctx.textAlign='center';ctx.fillText(data[i].date.slice(5),p.x,h-13);});
+    ctx.beginPath();pts.slice(0,visible).forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.strokeStyle='#60a5fa';ctx.lineWidth=4;ctx.lineCap='round';ctx.lineJoin='round';ctx.shadowColor='#60a5fa';ctx.shadowBlur=14;ctx.stroke();ctx.shadowBlur=0;
+    pts.slice(0,visible).forEach((p,i)=>{ctx.beginPath();ctx.arc(p.x,p.y,5,0,Math.PI*2);ctx.fillStyle=['#2dd4bf','#60a5fa','#a78bfa','#f472b6'][i%4];ctx.fill();ctx.strokeStyle='#e0f2fe';ctx.lineWidth=2;ctx.stroke();ctx.fillStyle='#c4d3e7';ctx.font='11px system-ui';ctx.textAlign='center';ctx.fillText(data[i].date.slice(5),p.x,h-13);});
+    if(visible>1){const head=pts[visible-1];ctx.beginPath();ctx.arc(head.x,head.y,8+Math.sin(t*18)*2,0,Math.PI*2);ctx.fillStyle='#93c5fd';ctx.shadowColor='#38bdf8';ctx.shadowBlur=22;ctx.fill();ctx.shadowBlur=0;}
   });
 }
 function drawAbsenceChart(students) {
@@ -619,9 +620,13 @@ function drawAbsenceChart(students) {
     const ctx=canvas.getContext('2d'),w=canvas.width,h=canvas.height;ctx.clearRect(0,0,w,h);
     if(!data.length){ctx.fillStyle='#b8c7dc';ctx.textAlign='center';ctx.font='15px system-ui';ctx.fillText('لا توجد حالات غياب مسجلة',w/2,h/2);return;}
     const left=190,top=18,rowH=Math.min(34,(h-30)/data.length),max=Math.max(1,...data.map(s=>s.absentCount)),colors=['#a78bfa','#60a5fa','#2dd4bf','#fbbf24','#fb7185','#38bdf8','#c084fc'];
-    data.forEach((s,i)=>{const y=top+i*rowH,barMax=w-left-75,bw=barMax*s.absentCount/max*t;ctx.font='12px system-ui';ctx.textAlign='right';ctx.fillStyle='#d5e3f5';ctx.fillText(s.name.length>22?s.name.slice(0,21)+'…':s.name,left-12,y+rowH*.68);const g=ctx.createLinearGradient(left,0,left+bw,0);g.addColorStop(0,colors[i%colors.length]);g.addColorStop(1,'#34d399');ctx.fillStyle='rgba(148,163,184,.12)';ctx.beginPath();ctx.roundRect(left,y+5,barMax,18,9);ctx.fill();ctx.fillStyle=g;ctx.beginPath();ctx.roundRect(left,y+5,Math.max(2,bw),18,9);ctx.fill();ctx.textAlign='left';ctx.fillStyle='#e8f1ff';ctx.fillText(String(s.absentCount),left+barMax+12,y+rowH*.68);});
+    data.forEach((s,i)=>{const y=top+i*rowH,barMax=w-left-75,reveal=Math.max(0,Math.min(1,(t*1.65-i*.13))),bw=barMax*s.absentCount/max*reveal;ctx.font='12px system-ui';ctx.textAlign='right';ctx.fillStyle='#d5e3f5';ctx.fillText(s.name.length>22?s.name.slice(0,21)+'…':s.name,left-12,y+rowH*.68);const g=ctx.createLinearGradient(left,0,left+bw,0);g.addColorStop(0,colors[i%colors.length]);g.addColorStop(1,'#34d399');ctx.fillStyle='rgba(148,163,184,.12)';ctx.beginPath();ctx.roundRect(left,y+5,barMax,18,9);ctx.fill();ctx.fillStyle=g;ctx.shadowColor=colors[i%colors.length];ctx.shadowBlur=reveal>0&&reveal<1?17:5;ctx.beginPath();ctx.roundRect(left,y+5,Math.max(2,bw),18,9);ctx.fill();ctx.shadowBlur=0;ctx.textAlign='left';ctx.fillStyle='#e8f1ff';ctx.fillText(String(s.absentCount),left+barMax+12,y+rowH*.68);});
   });
 }
+
+let presentationIndex = 0;
+let presentationTimer = null;
+const presentationDuration = 4500;
 
 function getPresentationSlides(a) {
   const totalSlots = a.sessionsCount * a.totalStudents;
@@ -1113,3 +1118,5 @@ $('install').onclick = async () => {
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 </script></body></html>
 ```[cite: 1]
+
+إذا كنت تقصد استخراج جزء محدد فقط (مثل كود JavaScript أو التنسيقات CSS أو إعدادات Firebase)، كلي لي علم حتى أفصله لك.
